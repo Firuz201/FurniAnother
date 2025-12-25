@@ -1,0 +1,46 @@
+﻿@model List<Blog>
+
+<a asp-action="Create" asp-controller="Blog" class="btn btn-success col-2 mt-3">Create</a>
+<table class="table">
+    <thead>
+
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Title</th>
+            <th scope="col">Text</th>
+            <th scope="col">employeId</th>
+            <th scope="col">employeName</th>
+
+            <th scope="col">postedDate</th>
+            <th scope="col">imageName</th>
+            <th scope="col">imageUrl</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+        @foreach (var blog in Model)
+        {
+            <tr>
+                <th scope="row">@blog.Id</th>
+                <td>@blog.Title</td>
+                <td>@blog.Text</td>
+                <td>@blog.Employee?.FirstName</td>
+                <td>@blog.postedDate</td>
+                <td>@blog.imageName</td>
+                <td>@blog.imageUrl</td>
+
+
+                <td><img src="@blog.imageUrl" alt="Alternate Text" /></td>
+
+                <td>
+                    <a class="btn btn-warning" asp-area="Admin" asp-action="Update" asp-route-id="@blog.Id">Update</a>
+                    <a asp-area="Admin" asp-controller="Blog" asp-action="Delete" asp-route-id="@blog.Id" class="btn btn-danger">Delete</a>
+
+                </td>
+            </tr>
+            
+        }
+
+    </tbody>
+</table>

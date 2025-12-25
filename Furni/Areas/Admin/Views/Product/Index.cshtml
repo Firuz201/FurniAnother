@@ -1,0 +1,39 @@
+﻿@model List<Product> 
+
+<table class="table">
+    <thead>
+
+        <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Image</th>
+            <th scope="col">IsDeleted</th>
+            <th scope="col">Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <th scope="row">@product.Id</th>
+                <th scope="row">@product.Name</th>
+                <td>@product.Price</td>
+                
+                <td><img src="@product.ImageUrl" alt="Alternate Text" /></td>
+				<th scope="row">@product.IsDeleted</th>
+
+                <td>
+                    <a class="btn btn-warning" asp-area = "Admin" asp-action="Update" asp-route-id="@product.Id">Update</a>
+                    <a asp-area="Admin" asp-controller="Product" asp-action="Toggle" asp-route-id="@product.Id" class="btn btn-danger">Toggle</a>
+                    <a asp-area = "Admin" asp-controller = "Product" asp-action="Delete" asp-route-id="@product.Id" class="btn btn-danger">Delete</a>
+
+                </td>
+            </tr>
+        }
+        
+    </tbody>
+</table>
